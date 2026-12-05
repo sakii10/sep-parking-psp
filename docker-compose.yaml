@@ -1,0 +1,59 @@
+services:
+  parking-db:
+    image: postgres:16-alpine
+    container_name: sep-parking-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: parking
+      POSTGRES_USER: ${PARKING_DB_USER:-parking}
+      POSTGRES_PASSWORD: ${PARKING_DB_PASSWORD:-parking_dev_pass}
+    ports:
+      - "5433:5432"
+    volumes:
+      - parking-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  psp-db:
+    image: postgres:16-alpine
+    container_name: sep-psp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: psp
+      POSTGRES_USER: ${PSP_DB_USER:-psp}
+      POSTGRES_PASSWORD: ${PSP_DB_PASSWORD:-psp_dev_pass}
+    ports:
+      - "5434:5432"
+    volumes:
+      - psp-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  bank-db:
+    image: postgres:16-alpine
+    container_name: sep-bank-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bank
+      POSTGRES_USER: ${BANK_DB_USER:-bank}
+      POSTGRES_PASSWORD: ${BANK_DB_PASSWORD:-bank_dev_pass}
+    ports:
+      - "5435:5432"
+    volumes:
+      - bank-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  parking-db-data:
+  psp-db-data:
+  bank-db-data:
