@@ -1,0 +1,188 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net">
+ <diagram id="seq-ext" name="Produženje sa kasnom potvrdom">
+  <mxGraphModel dx="900" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2600" math="0" shadow="0">
+   <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="c1" parent="1" value="Produženje parking sesije sa kasnom potvrdom – dijagram sekvenci" style="text;html=1;align=left;fontSize=16;fontStyle=1;" vertex="1">
+     <mxGeometry x="20" y="-30" width="1200" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="c2" parent="1" value="Korisnik&lt;br/&gt;(browser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1">
+     <mxGeometry x="50" y="20" width="160" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="c3" parent="1" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" vertex="1">
+     <mxGeometry x="130" y="70" width="1" height="1810" as="geometry"/>
+    </mxCell>
+    <mxCell id="c4" parent="1" value="Parking servis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1">
+     <mxGeometry x="390" y="20" width="160" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="c5" parent="1" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#d79b00;" vertex="1">
+     <mxGeometry x="470" y="70" width="1" height="1810" as="geometry"/>
+    </mxCell>
+    <mxCell id="c6" parent="1" value="PSP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1">
+     <mxGeometry x="730" y="20" width="160" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="c7" parent="1" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#6c8ebf;" vertex="1">
+     <mxGeometry x="810" y="70" width="1" height="1810" as="geometry"/>
+    </mxCell>
+    <mxCell id="c8" parent="1" value="Banka&lt;br/&gt;(Acquirer/Issuer)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1">
+     <mxGeometry x="1070" y="20" width="160" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="c9" parent="1" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#82b366;" vertex="1">
+     <mxGeometry x="1150" y="70" width="1" height="1810" as="geometry"/>
+    </mxCell>
+    <mxCell id="c10" parent="1" value="" style="rounded=0;fillColor=none;strokeColor=#666666;html=1;" vertex="1">
+     <mxGeometry x="30" y="1028" width="1190" height="812" as="geometry"/>
+    </mxCell>
+    <mxCell id="c11" parent="1" value="&lt;b&gt;alt &lt;/b&gt;&lt;b&gt;[SUCCESS i novi_kraj &gt; sada]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacingLeft=4;" vertex="1">
+     <mxGeometry x="32" y="1031" width="1100" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="c12" parent="1" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;rounded=0;" vertex="1">
+     <mxGeometry x="30" y="1244" width="1190" height="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c13" parent="1" value="&lt;b&gt;[SUCCESS i novi_kraj ≤ sada (plaćeno vreme je već prošlo) -&gt; automatski refund]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacingLeft=4;" vertex="1">
+     <mxGeometry x="32" y="1247" width="1100" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="c14" parent="1" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;rounded=0;" vertex="1">
+     <mxGeometry x="30" y="1692" width="1190" height="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="c15" parent="1" value="&lt;b&gt;[FAILED / ERROR / otkazano]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=12;spacingLeft=4;" vertex="1">
+     <mxGeometry x="32" y="1695" width="1100" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="c16" parent="1" value="1. Obaveštenje (T_end − 5 min): vozilo, zona,&lt;br/&gt;vreme isteka, dugme &quot;Produži&quot;" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="470" y="154" as="sourcePoint"/>
+      <mxPoint x="130" y="154" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c17" parent="1" value="2. Bira dodatno trajanje i klikne &quot;Produži&quot;" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="130" y="206" as="sourcePoint"/>
+      <mxPoint x="470" y="206" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c18" parent="1" value="3. Provere: sesija ACTIVE i end_time &gt; sada, produženje dozvoljeno,&lt;br/&gt;extensions_count &lt; max, trajanje ≤ preostali maksimum,&lt;br/&gt;nema otvorenog EXTENSION naloga. Obračun dodatne cene" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="228" width="330" height="62" as="geometry"/>
+    </mxCell>
+    <mxCell id="c19" parent="1" value="4. Kreira parking_order (EXTENSION, CREATED):&lt;br/&gt;previous_end_time = end_time,&lt;br/&gt;new_end_time = end_time + trajanje, expires_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="306" width="330" height="62" as="geometry"/>
+    </mxCell>
+    <mxCell id="c20" parent="1" value="5. POST /transactions {merchant_id, api_key,&lt;br/&gt;amount, currency, merchant_order_id, ...}" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="470" y="428" as="sourcePoint"/>
+      <mxPoint x="810" y="428" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c21" parent="1" value="6. Kreira psp_transaction (CREATED)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#6c8ebf;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="645" y="450" width="330" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="c22" parent="1" value="7. {psp_transaction_id, redirect_url}" edge="1" style="endArrow=block;endFill=1;html=1;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="810" y="526" as="sourcePoint"/>
+      <mxPoint x="470" y="526" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c23" parent="1" value="8. order: CREATED -&gt; PENDING&lt;br/&gt;(sesija ostaje ACTIVE, end_time se ne menja)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="548" width="330" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="c24" parent="1" value="9. Redirect na PSP" edge="1" style="endArrow=block;endFill=1;html=1;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="470" y="640" as="sourcePoint"/>
+      <mxPoint x="130" y="640" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c25" parent="1" value="10. Korisnik plaća: koraci 11-18 iz dijagrama plaćanja karticom&lt;br/&gt;(izbor metode, forma banke, rezervacija). Traje duže nego što je ostalo do isteka" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="50" y="662" width="1170" height="48" as="geometry"/>
+    </mxCell>
+    <mxCell id="c26" parent="1" value="11. T_end: job prevodi sesiju ACTIVE -&gt; EXPIRED (istek se ne odlaže),&lt;br/&gt;upis u parking_session_status_history. Nalog ostaje PENDING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="726" width="330" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="c27" parent="1" value="12. Status (RESERVED / FAILED / ERROR), STAN,&lt;br/&gt;GLOBAL_TRANSACTION_ID. Stiže POSLE T_end" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="1150" y="832" as="sourcePoint"/>
+      <mxPoint x="810" y="832" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c28" parent="1" value="13. Uslovni UPDATE status -&gt; SUCCESS / FAILED / ERROR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#6c8ebf;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="645" y="854" width="330" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="c29" parent="1" value="14. Callback: {merchant_order_id, status,&lt;br/&gt;global_transaction_id, amount, currency}" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="810" y="944" as="sourcePoint"/>
+      <mxPoint x="470" y="944" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c30" parent="1" value="15. Jedna transakcija: zaključa sesiju (version), proveri iznos i valutu,&lt;br/&gt;duplikat ignoriše. novi_kraj = previous_end_time + trajanje" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="966" width="330" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="c31" parent="1" value="16. order -&gt; PAID; session: end_time = novi_kraj, EXPIRED -&gt; ACTIVE&lt;br/&gt;(razlog: LATE_CONFIRMATION), extensions_count++;&lt;br/&gt;obaveštenje preraspoređeno na novi_kraj − 5 min" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="1062" width="330" height="62" as="geometry"/>
+    </mxCell>
+    <mxCell id="c32" parent="1" value="17. 200 OK" edge="1" style="endArrow=block;endFill=1;html=1;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="470" y="1170" as="sourcePoint"/>
+      <mxPoint x="810" y="1170" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c33" parent="1" value="18. Redirect na SUCCESS_URL" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="810" y="1222" as="sourcePoint"/>
+      <mxPoint x="130" y="1222" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c34" parent="1" value="16b. order -&gt; REFUND_PENDING; sesija ostaje EXPIRED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="1278" width="330" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="c35" parent="1" value="17b. POST /refunds {global_transaction_id, amount}" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="470" y="1354" as="sourcePoint"/>
+      <mxPoint x="810" y="1354" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c36" parent="1" value="18b. Zahtev za povrat (isti način plaćanja)" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="810" y="1406" as="sourcePoint"/>
+      <mxPoint x="1150" y="1406" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c37" parent="1" value="19b. RESERVED -&gt; REFUNDED, reserved −= amount&lt;br/&gt;(upis u istoriju statusa)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#82b366;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="985" y="1428" width="330" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="c38" parent="1" value="20b. REFUNDED" edge="1" style="endArrow=block;endFill=1;html=1;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="1150" y="1520" as="sourcePoint"/>
+      <mxPoint x="810" y="1520" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c39" parent="1" value="21b. Refund DONE" edge="1" style="endArrow=block;endFill=1;html=1;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="810" y="1572" as="sourcePoint"/>
+      <mxPoint x="470" y="1572" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c40" parent="1" value="22b. refund -&gt; DONE, order -&gt; REFUNDED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="1594" width="330" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="c41" parent="1" value="23b. Redirect: produženje nije primenjeno, novac vraćen" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="810" y="1670" as="sourcePoint"/>
+      <mxPoint x="130" y="1670" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c42" parent="1" value="16c. order -&gt; FAILED. end_time sesije NETAKNUT&lt;br/&gt;(prethodno plaćeno vreme ostaje isto)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbe6;strokeColor=#d79b00;fontSize=11;align=center;" vertex="1">
+     <mxGeometry x="305" y="1726" width="330" height="46" as="geometry"/>
+    </mxCell>
+    <mxCell id="c43" parent="1" value="17c. Redirect na FAILED_URL / ERROR_URL" edge="1" style="endArrow=block;endFill=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;verticalAlign=bottom;">
+     <mxGeometry relative="1" as="geometry">
+      <mxPoint x="810" y="1818" as="sourcePoint"/>
+      <mxPoint x="130" y="1818" as="targetPoint"/>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="c44" parent="1" value="&lt;b&gt;PRAVILO za potvrdu koja stigne posle isteka (primenjuje se isto za sve načine plaćanja):&lt;/b&gt;&lt;br/&gt;1. Pravo na produženje proverava se samo u trenutku inicijalizacije (vreme parking servera): sesija mora biti ACTIVE i end_time &gt; sada.&lt;br/&gt;2. Produženje se računa od previous_end_time, ne od vremena potvrde, jer kašnjenje nije krivica korisnika.&lt;br/&gt;3. Ako je novi_kraj &gt; sada: sesija se produžava, a ako je već bila EXPIRED, vraća se u ACTIVE (razlog LATE_CONFIRMATION).&lt;br/&gt;4. Ako je novi_kraj ≤ sada, ili je u međuvremenu aktivirana nova sesija za isto vozilo i zonu: automatski refund istom metodom.&lt;br/&gt;5. Neuspeh ili otkazivanje ne menjaju end_time. Istovremeni zahtevi: samo jedan otvoren EXTENSION nalog po sesiji (parcijalni unique indeks).&lt;br/&gt;6. Svaka promena statusa sesije i naloga upisuje se u istoriju sa razlogom (parking_session_status_history, parking_order_status_history)." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=#999999;fillColor=#ffffff;spacing=8;" vertex="1">
+     <mxGeometry x="30" y="1880" width="1190" height="170" as="geometry"/>
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+</mxfile>
