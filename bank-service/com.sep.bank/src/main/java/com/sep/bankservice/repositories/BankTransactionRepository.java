@@ -22,7 +22,7 @@ public interface BankTransactionRepository extends JpaRepository<BankTransaction
     List<BankTransaction> findByStatusAndPaymentUrlExpiresAtBefore(
             BankTransactionStatus status, Instant now);
 
-    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Modifying
     @Query("""
             UPDATE BankTransaction t
             SET t.attemptUsed = true,
@@ -36,7 +36,7 @@ public interface BankTransactionRepository extends JpaRepository<BankTransaction
                      @Param("status") BankTransactionStatus status,
                      @Param("now") Instant now);
 
-    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Modifying
     @Query("""
             UPDATE BankTransaction t
             SET t.status = :next,

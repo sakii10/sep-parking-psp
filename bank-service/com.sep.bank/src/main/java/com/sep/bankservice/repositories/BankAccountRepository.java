@@ -14,7 +14,7 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, UUID> 
 
     Optional<BankAccount> findByAccountNumber(String accountNumber);
 
-    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Modifying
     @Query("""
             UPDATE BankAccount a
             SET a.reserved = a.reserved + :amount
@@ -26,7 +26,7 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, UUID> 
                 @Param("amount") BigDecimal amount,
                 @Param("currency") String currency);
 
-    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Modifying
     @Query("""
             UPDATE BankAccount a
             SET a.reserved = a.reserved - :amount
