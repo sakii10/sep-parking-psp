@@ -1,6 +1,8 @@
 package com.sep.bankservice.repositories;
 
+import com.sep.bankservice.entities.BankAccount;
 import com.sep.bankservice.entities.BankTransaction;
+import com.sep.bankservice.entities.Card;
 import com.sep.bankservice.enums.BankTransactionStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -49,4 +51,17 @@ public interface BankTransactionRepository extends JpaRepository<BankTransaction
                    @Param("expected") BankTransactionStatus expected,
                    @Param("next") BankTransactionStatus next,
                    @Param("now") Instant now);
+
+    @Modifying
+    @Query("""
+        UPDATE BankTransaction t
+        SET t.payerAccount = :account,
+            t.card = :card,
+            t.updatedAt = :now
+        WHERE t.id = :id
+        """)
+    int attachPayer(@Param("id") UUID id,
+                    @Param("account") BankAccount account,
+                    @Param("card") Card card,
+                    @Param("now") Instant now);
 }
