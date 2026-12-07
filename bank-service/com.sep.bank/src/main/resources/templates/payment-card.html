@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card payment</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f4f7; display: flex; justify-content: center; padding: 40px 16px; }
+        .card { background: #fff; padding: 28px; border-radius: 10px; width: 100%; max-width: 380px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { font-size: 20px; margin: 0 0 4px; }
+        .amount { font-size: 26px; font-weight: bold; margin: 8px 0 20px; }
+        .brands { color: #666; font-size: 13px; margin-bottom: 16px; }
+        label { display: block; font-size: 13px; margin: 12px 0 4px; }
+        input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 15px; border: 1px solid #bbb; border-radius: 6px; }
+        .row { display: flex; gap: 12px; }
+        .row div { flex: 1; }
+        button { width: 100%; margin-top: 22px; padding: 12px; font-size: 16px; background: #1a73e8; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+        .error { background: #fdecea; color: #b3261e; padding: 10px; border-radius: 6px; font-size: 14px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Card payment</h1>
+    <div class="amount" th:text="${#numbers.formatDecimal(amount, 1, 2)} + ' ' + ${currency}">500.00 RSD</div>
+    <div class="brands">We accept: Visa, Mastercard</div>
+
+    <div class="error" th:if="${error}">Please check the card details you entered.</div>
+
+    <form th:action="@{/pay/{id}(id=${paymentId})}" method="post" autocomplete="off">
+        <label for="pan">Card number</label>
+        <input id="pan" name="pan" type="text" inputmode="numeric" maxlength="23" placeholder="1234 5678 9012 3456" required>
+
+        <label for="cardHolderName">Name on card</label>
+        <input id="cardHolderName" name="cardHolderName" type="text" required>
+
+        <div class="row">
+            <div>
+                <label for="expiry">Expiry (MM/YY)</label>
+                <input id="expiry" name="expiry" type="text" maxlength="5" placeholder="MM/YY" required>
+            </div>
+            <div>
+                <label for="cvv">CVV</label>
+                <input id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="3" required>
+            </div>
+        </div>
+
+        <button type="submit">Pay</button>
+    </form>
+</div>
+</body>
+</html>

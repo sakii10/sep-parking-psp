@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment result</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f4f7; display: flex; justify-content: center; padding: 40px 16px; }
+        .card { background: #fff; padding: 28px; border-radius: 10px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .ok { color: #1e7e34; }
+        .fail { color: #b3261e; }
+        .amount { font-size: 22px; font-weight: bold; margin: 12px 0; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div th:if="${status.name() == 'RESERVED'}">
+        <h1 class="ok">Payment successful</h1>
+        <div class="amount" th:text="${#numbers.formatDecimal(amount, 1, 2)} + ' ' + ${currency}">500.00 RSD</div>
+    </div>
+    <div th:if="${status.name() == 'FAILED'}">
+        <h1 class="fail">Payment declined</h1>
+        <p>Your payment could not be completed.</p>
+    </div>
+    <div th:if="${status.name() == 'EXPIRED'}">
+        <h1 class="fail">Payment expired</h1>
+        <p>This payment link is no longer valid.</p>
+    </div>
+    <div th:if="${status.name() == 'CREATED'}">
+        <h1>Payment in progress</h1>
+        <p>Please wait or refresh the page.</p>
+    </div>
+    <div th:if="${status.name() == 'ERROR' or status.name() == 'REFUNDED'}">
+        <h1 class="fail">Payment unavailable</h1>
+    </div>
+</div>
+</body>
+</html>
