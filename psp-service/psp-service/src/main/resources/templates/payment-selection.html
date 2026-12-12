@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Choose payment method</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f4f7; display: flex; justify-content: center; padding: 40px 16px; }
+        .card { background: #fff; padding: 28px; border-radius: 10px; width: 100%; max-width: 380px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { font-size: 20px; margin: 0 0 4px; }
+        .amount { font-size: 26px; font-weight: bold; margin: 8px 0 20px; }
+        form { margin: 0 0 10px; }
+        button { width: 100%; padding: 12px; font-size: 16px; background: #1a73e8; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+        .empty { color: #b3261e; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Choose payment method</h1>
+    <div class="amount" th:text="${#numbers.formatDecimal(amount, 1, 2)} + ' ' + ${currency}">500.00 RSD</div>
+
+    <form th:each="m : ${methods}" th:action="@{/pay/{id}(id=${transactionId})}" method="post">
+        <input type="hidden" name="method" th:value="${m.code}">
+        <button type="submit" th:text="${m.name}">Pay with card</button>
+    </form>
+
+    <div class="empty" th:if="${#lists.isEmpty(methods)}">No payment methods are available.</div>
+</div>
+</body>
+</html>
