@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.sep.bankservice.dto.requests.CardPaymentRequest;
 import com.sep.bankservice.services.CardPaymentService;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import org.springframework.beans.factory.annotation.Value;
 import java.time.Instant;
 
 @Controller
@@ -26,6 +26,8 @@ public class PaymentPageController {
 
     private final BankTransactionRepository transactionRepository;
     private final CardPaymentService cardPaymentService;
+    @Value("${bank.psp-return-url}")
+    private String pspReturnUrl;
 
     @GetMapping("/{paymentId}")
     public String showForm(@PathVariable("paymentId") String paymentId,
@@ -52,7 +54,7 @@ public class PaymentPageController {
         if (!formOk) {
             return "redirect:/pay/" + paymentId + "?error=true";
         }
-        return "redirect:/pay/" + paymentId + "/result";
+        return "redirect:" + pspReturnUrl + "?paymentId=" + paymentId;
     }
 
     @GetMapping("/{paymentId}/result")
