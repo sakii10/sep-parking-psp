@@ -1,6 +1,7 @@
 package com.sep.pspservice.clients;
 
 import com.sep.pspservice.dto.responses.BankInitResponse;
+import com.sep.pspservice.dto.responses.BankStatusResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -18,6 +19,7 @@ import java.util.HexFormat;
 public class BankClient {
 
     private static final String INIT_PATH = "/api/bank/payments";
+    private static final String STATUS_PATH = "/api/bank/payments/status";
     private static final String ALGORITHM = "HmacSHA256";
 
     private final RestClient restClient;
@@ -52,6 +54,24 @@ public class BankClient {
                 .body(body)
                 .retrieve()
                 .body(BankInitResponse.class);
+    }
+
+    public BankStatusResponse getStatus(String bankMerchantId, String stan, Instant pspTimestamp) {
+        String timestamp = Instant.now().toString();
+        String signature = sign(timestamp + "\nGET\n" + STATUS_PATH + "\n");
+
+        return restClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .path(STATUS_PATH)
+                        .queryParam("merchantId", bankMerchantId)
+                        .queryParam("stan", stan)
+                        .queryParam("pspTimestamp", pspTimestamp.toString())
+                        .build())
+                .header("X-Merchant-Id", bankMerchantId)
+                .header("X-Timestamp", timestamp)
+                .header("X-Signature", signature)
+                .retrieve()
+                .body(BankStatusResponse.class);
     }
 
     private String sign(String message) {
