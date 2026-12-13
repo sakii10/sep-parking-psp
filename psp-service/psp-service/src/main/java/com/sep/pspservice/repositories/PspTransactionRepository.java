@@ -23,6 +23,8 @@ public interface PspTransactionRepository extends JpaRepository<PspTransaction, 
 
     List<PspTransaction> findByStatusInAndExpiresAtBefore(Collection<PspTransactionStatus> statuses, Instant now);
 
+    List<PspTransaction> findByStatusAndUpdatedAtBefore(PspTransactionStatus status, Instant before);
+
     @Query("""
             SELECT t FROM PspTransaction t
             JOIN FETCH t.merchant
@@ -118,4 +120,6 @@ public interface PspTransactionRepository extends JpaRepository<PspTransaction, 
             """)
     int markCallbackDelivered(@Param("id") UUID id,
                               @Param("now") Instant now);
+
+
 }

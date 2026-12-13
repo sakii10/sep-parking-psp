@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.UUID;
 
@@ -35,5 +38,12 @@ public class PaymentSelectionController {
                                @RequestParam("method") String method) {
         String bankUrl = paymentSelectionService.selectMethod(transactionId, method);
         return "redirect:" + bankUrl;
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public String handleError(ResponseStatusException e, Model model, HttpServletResponse response) {
+        response.setStatus(e.getStatusCode().value());
+        model.addAttribute("message", e.getReason());
+        return "payment-unavailable";
     }
 }

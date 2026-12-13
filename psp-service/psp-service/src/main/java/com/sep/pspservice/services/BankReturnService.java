@@ -13,8 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.util.UriComponentsBuilder;
-
+import org.springframework.scheduling.annotation.Scheduled;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -31,16 +32,34 @@ public class BankReturnService {
     private String bankMerchantId;
 
     public Optional<String> handleReturn(String paymentId) {
-        LoadedTransaction loaded = transactionTemplate.execute(status -> load(paymentId));
+        UUID transactionId = transactionTemplate.execute(status -> transactionRepository.findByPaymentId(paymentId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found"))
+                .getId());
 
-        if (loaded.status() == PspTransactionStatus.PENDING) {
-            checkWithBank(loaded);
-        }
+        syncWithBank(transactionId);
 
         return transactionTemplate.execute(status -> redirectFor(paymentId));
     }
 
-    private void checkWithBank(LoadedTransaction loaded) {
+    @Scheduled(fixedDelay = 30000)
+    public void syncAllPending() {
+        List<UUID> ids = transactionTemplate.execute(status -> transactionRepository
+                .findByStatusAndUpdatedAtBefore(PspTransactionStatus.PENDING, Instant.now().minusSeconds(30))
+                .stream()
+                .map(PspTransaction::getId)
+                .toList());
+
+        for (UUID id : ids) {
+            syncWithBank(id);
+        }
+    }
+
+    public void syncWithBank(UUID transactionId) {
+        LoadedTransaction loaded = transactionTemplate.execute(status -> load(transactionId));
+        if (loaded == null || loaded.status() != PspTransactionStatus.PENDING) {
+            return;
+        }
+
         BankStatusResponse bank;
         try {
             bank = bankClient.getStatus(bankMerchantId, loaded.stan(), loaded.pspTimestamp());
@@ -79,11 +98,10 @@ public class BankReturnService {
         };
     }
 
-    private LoadedTransaction load(String paymentId) {
-        PspTransaction transaction = transactionRepository.findByPaymentId(paymentId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found"));
-        return new LoadedTransaction(transaction.getId(), transaction.getStatus(),
-                transaction.getStan(), transaction.getPspTimestamp());
+    private LoadedTransaction load(UUID transactionId) {
+        return transactionRepository.findById(transactionId)
+                .map(t -> new LoadedTransaction(t.getId(), t.getStatus(), t.getStan(), t.getPspTimestamp()))
+                .orElse(null);
     }
 
     private Optional<String> redirectFor(String paymentId) {
