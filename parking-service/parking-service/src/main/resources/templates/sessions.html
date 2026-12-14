@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('History')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<div class="wrap">
+    <div class="card">
+        <h1>Parking history</h1>
+        <p class="muted" th:if="${#lists.isEmpty(sessions)}">No sessions yet.</p>
+        <table th:unless="${#lists.isEmpty(sessions)}">
+            <tr><th>Zone</th><th>Vehicle</th><th>Status</th><th>Start</th><th>End</th><th>Amount</th></tr>
+            <tr th:each="s : ${sessions}">
+                <td th:text="${s.zoneName}">Zone</td>
+                <td th:text="${s.plateNumber}">NS123AB</td>
+                <td th:text="${s.status}">ACTIVE</td>
+                <td th:text="${s.start}">-</td>
+                <td th:text="${s.end}">-</td>
+                <td th:text="${#numbers.formatDecimal(s.amount, 1, 2)} + ' ' + ${s.currency}">50.00 RSD</td>
+            </tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>

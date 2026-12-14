@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Zones')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<div class="wrap">
+    <div class="card" th:each="z : ${zones}">
+        <h2 th:text="${z.zone.name}">Zone</h2>
+        <p class="muted" th:text="${z.zone.location}">Location</p>
+        <p class="muted">
+            Charging: <span th:text="${z.zone.chargeDays}">MON-SAT</span>,
+            <span th:text="${z.zone.chargeStartTime}">07:00</span> -
+            <span th:text="${z.zone.chargeEndTime}">21:00</span><br>
+            Duration: <span th:text="${z.zone.minDurationMinutes}">30</span> to
+            <span th:text="${z.zone.maxDurationMinutes}">240</span> min, in steps of
+            <span th:text="${z.zone.durationStepMinutes}">30</span> min
+        </p>
+        <table>
+            <tr><th>From</th><th>To</th><th>Price</th></tr>
+            <tr th:each="p : ${z.prices}">
+                <td th:text="${p.validFromTime}">07:00</td>
+                <td th:text="${p.validToTime}">15:00</td>
+                <td th:text="${#numbers.formatDecimal(p.pricePerUnit, 1, 2)} + ' ' + ${z.zone.currency} + ' per ' + ${p.unitMinutes} + ' min'">50.00 RSD per 30 min</td>
+            </tr>
+        </table>
+        <a class="btn" style="margin-top: 12px;" th:href="@{/zones/{id}(id=${z.zone.id})}">Park here</a>
+    </div>
+</div>
+</body>
+</html>

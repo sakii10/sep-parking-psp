@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Parking')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<div class="wrap">
+    <div class="card">
+        <h1>Active parking sessions</h1>
+        <p class="muted" th:if="${#lists.isEmpty(sessions)}">You have no active sessions.</p>
+        <table th:unless="${#lists.isEmpty(sessions)}">
+            <tr><th>Zone</th><th>Vehicle</th><th>Ends</th><th>Left</th></tr>
+            <tr th:each="s : ${sessions}">
+                <td th:text="${s.zoneName}">Zone</td>
+                <td th:text="${s.plateNumber}">NS123AB</td>
+                <td th:text="${s.end}">01.01.2027 10:00</td>
+                <td th:text="${s.remainingMinutes} + ' min'">10 min</td>
+            </tr>
+        </table>
+    </div>
+    <a class="btn" th:href="@{/zones}">Start parking</a>
+</div>
+</body>
+</html>

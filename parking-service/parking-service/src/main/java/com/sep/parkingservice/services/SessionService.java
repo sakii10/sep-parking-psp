@@ -45,6 +45,16 @@ public class SessionService {
     @Value("${parking.order-ttl}")
     private Duration orderTtl;
 
+    public SessionQuote quote(UUID userId, StartSessionRequest request) {
+        Vehicle vehicle = loadVehicle(userId, request.vehicleId());
+        ParkingZone zone = loadZone(request.zoneId());
+        ensureNoActiveSession(vehicle, zone);
+
+        PriceQuote quote = priceCalculationService.quote(zone, request.durationMinutes(), Instant.now());
+        return new SessionQuote(zone.getId(), vehicle.getId(), zone.getName(), vehicle.getPlateNumber(),
+                request.durationMinutes(), quote.amount(), quote.currency());
+    }
+
     public String startSession(UUID userId, StartSessionRequest request) {
         PreparedOrder prepared = transactionTemplate.execute(status -> prepare(userId, request));
 
@@ -69,18 +79,16 @@ public class SessionService {
     }
 
     private PreparedOrder prepare(UUID userId, StartSessionRequest request) {
-        Vehicle vehicle = vehicleRepository.findByIdAndUser_Id(request.vehicleId(), userId)
-                .filter(Vehicle::isActive)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Vehicle not found"));
-        ParkingZone zone = zoneRepository.findById(request.zoneId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Zone not found"));
-
-        if (sessionRepository.existsByVehicle_IdAndZone_IdAndStatus(vehicle.getId(), zone.getId(), SessionStatus.ACTIVE)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "This vehicle already has an active session in this zone");
-        }
+        Vehicle vehicle = loadVehicle(userId, request.vehicleId());
+        ParkingZone zone = loadZone(request.zoneId());
+        ensureNoActiveSession(vehicle, zone);
 
         Instant now = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         PriceQuote quote = priceCalculationService.quote(zone, request.durationMinutes(), now);
+        if (request.expectedAmount() != null && request.expectedAmount().compareTo(quote.amount()) != 0) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "The price has changed. Please review it and confirm again.");
+        }
 
         ParkingSession session = new ParkingSession();
         session.setUser(userRepository.getReferenceById(userId));
@@ -110,6 +118,33 @@ public class SessionService {
     private void cancel(PreparedOrder prepared) {
         orderStatusService.transition(prepared.orderId(), OrderStatus.CREATED, OrderStatus.FAILED, "PSP_INIT_FAILED");
         sessionRepository.transition(prepared.sessionId(), SessionStatus.PENDING_PAYMENT, SessionStatus.CANCELLED);
+    }
+
+    private Vehicle loadVehicle(UUID userId, UUID vehicleId) {
+        return vehicleRepository.findByIdAndUser_Id(vehicleId, userId)
+                .filter(Vehicle::isActive)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Vehicle not found"));
+    }
+
+    private ParkingZone loadZone(UUID zoneId) {
+        return zoneRepository.findById(zoneId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Zone not found"));
+    }
+
+    private void ensureNoActiveSession(Vehicle vehicle, ParkingZone zone) {
+        if (sessionRepository.existsByVehicle_IdAndZone_IdAndStatus(vehicle.getId(), zone.getId(), SessionStatus.ACTIVE)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This vehicle already has an active session in this zone.");
+        }
+    }
+
+    public record SessionQuote(UUID zoneId,
+                               UUID vehicleId,
+                               String zoneName,
+                               String plateNumber,
+                               int durationMinutes,
+                               BigDecimal amount,
+                               String currency) {
     }
 
     private record PreparedOrder(UUID orderId,

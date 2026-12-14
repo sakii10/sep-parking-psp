@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Payment result')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<div class="wrap">
+    <div class="card">
+        <div th:if="${order.outcome == 'SUCCESS'}">
+            <h1 style="color: #1e7e34;">Parking started</h1>
+            <table>
+                <tr><td>Zone</td><td th:text="${order.zoneName}">Zone</td></tr>
+                <tr><td>Vehicle</td><td th:text="${order.plateNumber}">NS123AB</td></tr>
+                <tr><td>Start</td><td th:text="${order.start}">-</td></tr>
+                <tr><td>End</td><td th:text="${order.end}">-</td></tr>
+                <tr><td>Paid</td><td th:text="${#numbers.formatDecimal(order.amount, 1, 2)} + ' ' + ${order.currency}">50.00 RSD</td></tr>
+            </table>
+        </div>
+
+        <div th:if="${order.outcome == 'WAITING'}">
+            <h1>Waiting for payment confirmation</h1>
+            <p>We have not received a final answer yet. Please refresh this page in a moment.</p>
+            <a class="btn" th:href="@{/payment/success(orderId=${order.merchantOrderId})}">Refresh</a>
+        </div>
+
+        <div th:if="${order.outcome == 'FAILED'}">
+            <h1 style="color: #b3261e;">Payment not completed</h1>
+            <p>Your parking session was not started and you have not been charged.</p>
+        </div>
+
+        <div th:if="${order.outcome == 'PAID_NOT_ACTIVE'}">
+            <h1 style="color: #b3261e;">Payment received, session not started</h1>
+            <p>We received your payment, but the parking session could not be activated. Your payment will be refunded.</p>
+        </div>
+
+        <div th:if="${order.outcome == 'REFUND'}">
+            <h1>Payment refunded</h1>
+        </div>
+
+        <p class="muted" th:if="${syncFailed != null}">We could not reach the payment service just now, so this may not be the latest status.</p>
+        <a class="btn gray" th:href="@{/}">Back to home</a>
+    </div>
+</div>
+</body>
+</html>

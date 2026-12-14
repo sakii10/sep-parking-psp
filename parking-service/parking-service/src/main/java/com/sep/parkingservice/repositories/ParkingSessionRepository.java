@@ -61,4 +61,14 @@ public interface ParkingSessionRepository extends JpaRepository<ParkingSession, 
                  @Param("next") SessionStatus next,
                  @Param("startTime") Instant startTime,
                  @Param("endTime") Instant endTime);
+    @Modifying
+    @Query("""
+        UPDATE ParkingSession s
+        SET s.status = :expired
+        WHERE s.status = :active
+          AND s.endTime <= :now
+        """)
+    int expireEnded(@Param("active") SessionStatus active,
+                    @Param("expired") SessionStatus expired,
+                    @Param("now") Instant now);
 }

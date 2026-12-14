@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My vehicles')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<div class="wrap">
+    <div class="card">
+        <h1>My vehicles</h1>
+        <div class="error" th:if="${error != null}" th:text="${error}">Error</div>
+        <p class="muted" th:if="${#lists.isEmpty(vehicles)}">You have not added a vehicle yet.</p>
+        <table th:unless="${#lists.isEmpty(vehicles)}">
+            <tr><th>Plate</th><th>Label</th><th></th></tr>
+            <tr th:each="v : ${vehicles}">
+                <td th:text="${v.plateNumber}">NS123AB</td>
+                <td th:text="${v.label}">My car</td>
+                <td>
+                    <form th:action="@{/vehicles/{id}/delete(id=${v.id})}" method="post">
+                        <button class="btn small gray" type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>Add a vehicle</h2>
+        <form th:action="@{/vehicles}" method="post">
+            <label for="plateNumber">Plate number</label>
+            <input id="plateNumber" name="plateNumber" type="text" maxlength="20" required>
+            <label for="label">Label (optional)</label>
+            <input id="label" name="label" type="text" maxlength="100">
+            <button class="btn" type="submit" style="margin-top: 16px;">Add</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

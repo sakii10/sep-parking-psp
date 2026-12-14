@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Confirm parking')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<div class="wrap">
+    <div class="card">
+        <h1>Confirm parking</h1>
+        <table>
+            <tr><td>Zone</td><td th:text="${quote.zoneName}">Zone</td></tr>
+            <tr><td>Vehicle</td><td th:text="${quote.plateNumber}">NS123AB</td></tr>
+            <tr><td>Duration</td><td th:text="${quote.durationMinutes} + ' min'">60 min</td></tr>
+        </table>
+        <div class="amount" th:text="${#numbers.formatDecimal(quote.amount, 1, 2)} + ' ' + ${quote.currency}">100.00 RSD</div>
+
+        <form th:action="@{/sessions/start}" method="post">
+            <input type="hidden" name="zoneId" th:value="${quote.zoneId}">
+            <input type="hidden" name="vehicleId" th:value="${quote.vehicleId}">
+            <input type="hidden" name="durationMinutes" th:value="${quote.durationMinutes}">
+            <input type="hidden" name="expectedAmount" th:value="${quote.amount}">
+            <button class="btn" type="submit">Pay</button>
+            <a class="btn gray" th:href="@{/zones/{id}(id=${quote.zoneId})}">Back</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

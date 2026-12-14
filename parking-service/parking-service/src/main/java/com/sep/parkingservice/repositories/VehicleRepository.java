@@ -14,4 +14,6 @@ public interface VehicleRepository extends JpaRepository<Vehicle, UUID> {
     Optional<Vehicle> findByIdAndUser_Id(UUID id, UUID userId);
 
     boolean existsByUser_IdAndPlateNumber(UUID userId, String plateNumber);
+
+    Optional<Vehicle> findByUser_IdAndPlateNumber(UUID userId, String plateNumber);
 }
